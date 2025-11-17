@@ -30,6 +30,11 @@ add_library(activation STATIC activation.cu)
 set_property(TARGET activation PROPERTY POSITION_INDEPENDENT_CODE ON)
 set_property(TARGET activation PROPERTY CUDA_RESOLVE_DEVICE_SYMBOLS ON)
 
+add_library(cutlass_activation STATIC cutlass_activation.cu)
+set_property(TARGET cutlass_activation PROPERTY POSITION_INDEPENDENT_CODE ON)
+set_property(TARGET cutlass_activation PROPERTY CUDA_RESOLVE_DEVICE_SYMBOLS ON)
+target_link_libraries(cutlass_activation PRIVATE nvidia::cutlass::cutlass)
+
 add_library(quantization_kernels STATIC quantization.cu)
 set_property(TARGET quantization_kernels PROPERTY POSITION_INDEPENDENT_CODE  ON)
 set_property(TARGET quantization_kernels PROPERTY CUDA_RESOLVE_DEVICE_SYMBOLS  ON)
